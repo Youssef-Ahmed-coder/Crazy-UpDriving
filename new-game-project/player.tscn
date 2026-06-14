@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://ckudr8chj1kgo"]
+
+[ext_resource type="Script" uid="uid://82l1c27xikiy" path="res://character_body_3d.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://da53b716qjvi5" path="res://car/Lamborginhi Aventador_spec.jpeg" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://b00vjqsh7edqs" path="res://jjjjjjjjj.jpg" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://14cjvl7yher8" path="res://car/Lamborginhi Aventador_diffuse.jpeg" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://c4vuv3rb4h0sg" path="res://ii.jpg" id="4_1jxqw"]
+[ext_resource type="ArrayMesh" uid="uid://bnmco5f4rdnch" path="res://car/Lamborghini_Aventador.obj" id="4_sweqy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dw050"]
+albedo_texture = ExtResource("2_2hs0m")
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [75.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("head/Camera3D:h_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape3D:shape:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(5, 3.3364563, 8.02356)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LamborghiniAventador:material_override")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_dw050")]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "fast"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [75.0, 90.0]
+}
+
+[sub_resource type="Animation" id="Animation_2hs0m"]
+resource_name = "fast camera"
+length = 0.33333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/Camera3D:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -1.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_dw050"]
+resource_name = "move"
+length = 0.5
+loop_mode = 2
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+resource_name = "narmal camra"
+length = 0.33333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/Camera3D:h_offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "new_animation"
+
+[sub_resource type="Animation" id="Animation_sweqy"]
+resource_name = "no fast"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("head/Camera3D:fov")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [90.0, 75.0]
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b26j0"]
+albedo_texture = ExtResource("2_i3pqv")
+
+[sub_resource type="Animation" id="Animation_n7ghd"]
+resource_name = "smok"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LamborghiniAventador:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_b26j0")]
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvl01"]
+albedo_texture = ExtResource("4_1jxqw")
+
+[sub_resource type="Animation" id="Animation_ivps1"]
+resource_name = "smok2"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LamborghiniAventador:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_nvl01")]
+}
+
+[sub_resource type="Animation" id="Animation_b26j0"]
+resource_name = "stand"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape3D:shape:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(5, 3.3364563, 8.02356), Vector3(5, 3.6349812, 8.02356)]
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_urp6f"]
+albedo_texture = ExtResource("3_hqtel")
+
+[sub_resource type="Animation" id="Animation_bwjto"]
+resource_name = "yellow"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LamborghiniAventador:material_override")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StandardMaterial3D_urp6f")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2hs0m"]
+_data = {
+&"RESET": SubResource("Animation_onrkg"),
+&"fast": SubResource("Animation_i3pqv"),
+&"fast camera": SubResource("Animation_2hs0m"),
+&"move": SubResource("Animation_dw050"),
+&"narmal camra": SubResource("Animation_1jxqw"),
+&"new_animation": SubResource("Animation_hqtel"),
+&"no fast": SubResource("Animation_sweqy"),
+&"smok": SubResource("Animation_n7ghd"),
+&"smok2": SubResource("Animation_ivps1"),
+&"stand": SubResource("Animation_b26j0"),
+&"yellow": SubResource("Animation_bwjto")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+size = Vector3(5, 3.3364563, 8.02356)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onrkg"]
+
+[sub_resource type="Curve" id="Curve_i3pqv"]
+_data = [Vector2(0, 0.8314607), 0.0, 0.0, 0, 0, Vector2(0.09042553, 0.7415731), 1.4864751, 1.4864751, 0, 0, Vector2(0.203125, 0.70786524), 0.0, 0.0, 0, 0, Vector2(0.296875, 0.70786524), 4.054367, 4.054367, 0, 0, Vector2(0.32978725, 0.5393259), 0.0, 0.0, 0, 0, Vector2(0.42553192, 0.41573036), 0.0, 0.0, 0, 0, Vector2(0.43617022, 0.50561804), 10.712682, 10.712682, 0, 0, Vector2(0.4375, 0.79775286), 0.0, 0.0, 0, 0, Vector2(0.4893617, 0.46067423), 6.3370757, 6.3370757, 0, 0, Vector2(0.5425532, 0.57303375), -0.35206, -0.35206, 0, 0, Vector2(0.606383, 0.41573036), 0.0, 0.0, 0, 0, Vector2(0.6755319, 0.32584274), 0.0, 0.0, 0, 0, Vector2(0.7765958, 0.20224726), 1.098427, 0.0, 0, 0, Vector2(0.9468086, 0), 0.0, 0.0, 0, 0]
+point_count = 14
+
+[sub_resource type="Curve" id="Curve_hqtel"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(0.3125, 0.9775281), 83.415726, 83.415726, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_onrkg"]
+_data = [Vector2(0.11170214, 1), 0.0, 0.0, 0, 0, Vector2(0.5212766, 0.57303375), -3.87266, -3.87266, 0, 0, Vector2(0.6648936, 0.26966298), 0.8801493, 0.8801493, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="player" type="Node3D" unique_id=1794658868 groups=["player"]]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1333633215]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Node2D" unique_id=1627239717]
+
+[node name="Label" type="Label" parent="Node2D/CanvasLayer" unique_id=109791976]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 60
+text = "coins = 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=737097541 groups=["player"]]
+script = ExtResource("1_4flbx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D" unique_id=793828616]
+libraries/ = SubResource("AnimationLibrary_2hs0m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=933726134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.525589, 1.3120904, 0.802938)
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="head" type="Node3D" parent="CharacterBody3D" unique_id=15032120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.724, 15.722508)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/head" unique_id=1079791625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.6186132)
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="CharacterBody3D" unique_id=2004022824]
+transform = Transform3D(0.9999993, -0.00012461602, 0.0011897922, 0.0001609448, 0.9995322, -0.030584034, -0.0011854246, 0.030584201, 0.9995315, 0.5983095, 0.5962069, 6.007778)
+emitting = false
+fixed_fps = 30
+mesh = SubResource("BoxMesh_onrkg")
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 5, 10)
+damping_max = 100.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 0.0
+scale_amount_curve = SubResource("Curve_i3pqv")
+hue_variation_min = 1.0
+hue_variation_max = 1.0
+hue_variation_curve = SubResource("Curve_hqtel")
+anim_speed_max = 128.0
+anim_offset_max = 1.0
+anim_offset_curve = SubResource("Curve_onrkg")
+
+[node name="LamborghiniAventador" type="MeshInstance3D" parent="CharacterBody3D" unique_id=976907272]
+transform = Transform3D(-0.025, 0, -2.1855695e-09, 0, 0.025, 0, 2.1855695e-09, 0, -0.025, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_dw050")
+mesh = ExtResource("4_sweqy")

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://66kkcdtxhwpt"]
+
+[ext_resource type="Script" uid="uid://c7q40p6lg44yr" path="res://how_to_play.gd" id="1_1ad62"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vdjym"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1ad62"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g0446"]
+radius = 81.75
+height = 330.51
+
+[node name="how to play" type="Node2D" unique_id=1944527952]
+position = Vector2(1, 0)
+script = ExtResource("1_1ad62")
+metadata/_edit_horizontal_guides_ = [-78.0, 936.0]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2058998942]
+position = Vector2(636, 359)
+scale = Vector2(1310, 740.0001)
+mesh = SubResource("BoxMesh_vdjym")
+
+[node name="Label" type="Label" parent="." unique_id=2036429883]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+offset_left = 10.0
+offset_top = -7.0
+offset_right = 639.0
+offset_bottom = 1017.0
+theme_override_font_sizes/font_size = 50
+text = "how to play!!!
+.
+1- press Q for run fast
+.
+2 - press 	w	
+.          A   S   D
+for move....................
+.
+3 - press space for jump
+
+
+
+"
+
+[node name="Label2" type="Label" parent="." unique_id=1735452665]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+offset_left = 544.0
+offset_top = 151.0
+offset_right = 1286.0
+offset_bottom = 859.0
+theme_override_font_sizes/font_size = 50
+text = "4 -press shift or esc 
+for move your mous.
+5 -take a coins for high
+ score
+6- don't fell or you will
+loss all your progress
+
+
+"
+
+[node name="Label3" type="Label" parent="." unique_id=253195630]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+offset_left = 384.0
+offset_top = 572.0
+offset_right = 822.0
+offset_bottom = 964.0
+theme_override_font_sizes/font_size = 55
+text = "
+'\"i will help you\"'
+
+
+"
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1655994243]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1118.6057, 84.50003)
+scale = Vector2(331.16367, 175.00003)
+mesh = SubResource("SphereMesh_1ad62")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=1442569135]
+position = Vector2(1117.238, 84.904)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g0446")
+action = "b"
+
+[node name="Label4" type="Label" parent="." unique_id=1669504845]
+texture_filter = 1
+offset_left = 1015.0
+offset_top = 20.0
+offset_right = 1222.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 88
+text = "back"

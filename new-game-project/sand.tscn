@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bh85irtr5ayx3"]
+
+[ext_resource type="Script" uid="uid://chubb0kighf02" path="res://sand.gd" id="1_45ttf"]
+[ext_resource type="Texture2D" uid="uid://dvlyk4c8dqkb" path="res://floor_texture.png" id="2_6adq2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w0up4"]
+size = Vector3(1.6496582, 0.50141907, 1.6611862)
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_strjl"]
+albedo_color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+albedo_texture = ExtResource("2_6adq2")
+uv1_scale = Vector3(4, 4, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ruku"]
+material = SubResource("ORMMaterial3D_strjl")
+size = Vector3(2, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8cxfo"]
+material = SubResource("ORMMaterial3D_strjl")
+size = Vector3(1, 0, 1)
+
+[node name="sand" type="Area3D" unique_id=847580843]
+script = ExtResource("1_45ttf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1350302457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02331543, 0.045692444, 0.034305573)
+shape = SubResource("BoxShape3D_w0up4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1819644559]
+mesh = SubResource("BoxMesh_0ruku")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1313861626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17481363, 0, -0.5237284)
+mesh = SubResource("BoxMesh_8cxfo")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=445980429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37619424, 0, 0.6845933)
+mesh = SubResource("BoxMesh_8cxfo")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

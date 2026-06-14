@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dy3hvg3duwr5u"]
+
+[ext_resource type="Texture2D" uid="uid://c4vuv3rb4h0sg" path="res://ii.jpg" id="1_oupmp"]
+[ext_resource type="ArrayMesh" uid="uid://bnmco5f4rdnch" path="res://car/Lamborghini_Aventador.obj" id="2_hq7oi"]
+[ext_resource type="Script" uid="uid://d3uh6hatjhu38" path="res://smok_2.gd" id="3_gejn1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq7oi"]
+albedo_texture = ExtResource("1_oupmp")
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ppcy"]
+size = Vector3(5, 5, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pejgy"]
+size = Vector3(5.6708984, 2, 6.331543)
+
+[sub_resource type="BoxMesh" id="BoxMesh_auasm"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oupmp"]
+size = Vector3(5.15448, 2.1975098, 12.186859)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hq7oi"]
+size = Vector3(4.732971, 4.44635, 0.020751953)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gejn1"]
+size = Vector3(4.9227905, 0.98620605, 5.041626)
+
+[node name="cange to smok2" type="Node3D" unique_id=2116295434]
+
+[node name="LamborghiniAventador" type="MeshInstance3D" parent="." unique_id=257662772]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.2494595, 0, 1.226797)
+material_override = SubResource("StandardMaterial3D_hq7oi")
+mesh = ExtResource("2_hq7oi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=773727225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059936047, 8.456684, 0)
+mesh = SubResource("BoxMesh_1ppcy")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1232036535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.818, 0.1)
+modulate = Color(0, 0, 0, 1)
+text = "want 15
+ coin"
+font_size = 150
+
+[node name="smok2" type="Area3D" parent="." unique_id=1683718339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.008636)
+script = ExtResource("3_gejn1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="smok2" unique_id=470350898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01184845, 0.5, 4.3033543)
+shape = SubResource("BoxShape3D_pejgy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1070852649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.4316225)
+mesh = SubResource("BoxMesh_auasm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1820233801]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1800476227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34713745, 0.6085205, 0.53486633)
+shape = SubResource("BoxShape3D_oupmp")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1578701277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06906128, 8.438112, 0.013115644)
+shape = SubResource("BoxShape3D_hq7oi")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=1034570071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041412354, -0.0068969727, 12.450483)
+shape = SubResource("BoxShape3D_gejn1")
+
+[connection signal="body_entered" from="smok2" to="smok2" method="_on_body_entered"]

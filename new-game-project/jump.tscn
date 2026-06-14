@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bhblieanr4vh"]
+
+[ext_resource type="Script" uid="uid://twswm23hsydg" path="res://jump.gd" id="1_ugqji"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ihkrp"]
+size = Vector3(15, 0.99035645, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5yv1c"]
+albedo_color = Color(0, 0.58431375, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nwj67"]
+material = SubResource("StandardMaterial3D_5yv1c")
+size = Vector3(15, 0, 1.5)
+
+[node name="Area3D" type="Area3D" unique_id=1986271481]
+script = ExtResource("1_ugqji")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=994058480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49517822, 0)
+shape = SubResource("BoxShape3D_ihkrp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1961540776]
+mesh = SubResource("BoxMesh_nwj67")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

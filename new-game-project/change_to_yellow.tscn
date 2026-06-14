@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b4tdwnai10kx8"]
+
+[ext_resource type="Texture2D" uid="uid://14cjvl7yher8" path="res://car/Lamborginhi Aventador_diffuse.jpeg" id="1_r6nii"]
+[ext_resource type="ArrayMesh" uid="uid://bnmco5f4rdnch" path="res://car/Lamborghini_Aventador.obj" id="2_frpt0"]
+[ext_resource type="Script" uid="uid://cch5k81o87ttb" path="res://chang to yellow color.gd" id="3_0kxu1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_euv63"]
+albedo_texture = ExtResource("1_r6nii")
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ppcy"]
+size = Vector3(5, 5, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pejgy"]
+size = Vector3(6.0892906, 1.3711548, 5.832306)
+
+[sub_resource type="BoxMesh" id="BoxMesh_auasm"]
+size = Vector3(5, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r6nii"]
+size = Vector3(4.3707275, 3.2868958, 11.56369)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_frpt0"]
+size = Vector3(4.306305, 0.9112549, 4.2648315)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0kxu1"]
+size = Vector3(4.607788, 3.8671875, 0.001)
+
+[node name="cange to yellow" type="Node3D" unique_id=2116295434]
+
+[node name="LamborghiniAventador" type="MeshInstance3D" parent="." unique_id=257662772]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.2494595, 0, 1.226797)
+material_override = SubResource("StandardMaterial3D_euv63")
+mesh = ExtResource("2_frpt0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=773727225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059936047, 8.456684, 0)
+mesh = SubResource("BoxMesh_1ppcy")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1232036535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.818, 0.1)
+modulate = Color(0, 0, 0, 1)
+text = "want 0 coin"
+font_size = 150
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1683718339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.008636)
+script = ExtResource("3_0kxu1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=470350898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05555153, 0.1855774, 4.5548344)
+shape = SubResource("BoxShape3D_pejgy")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1070852649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.4316225)
+mesh = SubResource("BoxMesh_auasm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1337612242]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1857813568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30889893, 1.1434479, 0.70729065)
+shape = SubResource("BoxShape3D_r6nii")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1921099016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21812439, -0.04437256, 12.356311)
+shape = SubResource("BoxShape3D_frpt0")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=920025132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24932861, 7.996866, 0.009387702)
+shape = SubResource("BoxShape3D_0kxu1")
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]

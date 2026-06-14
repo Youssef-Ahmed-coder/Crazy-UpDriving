@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://6mmnxooqhgt8"]
+
+[ext_resource type="Script" uid="uid://rtdjesj1fe06" path="res://coin.gd" id="1_d5gmh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0t63x"]
+size = Vector3(1.2885742, 1.7705383, 1.8483887)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v7riw"]
+albedo_color = Color(0.6666667, 1, 0, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_pdq0q"]
+material = SubResource("StandardMaterial3D_v7riw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w14il"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h4etq"]
+material = SubResource("StandardMaterial3D_w14il")
+
+[sub_resource type="Animation" id="Animation_o4fra"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.5, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.5, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.05, -0.5, -0.082)]
+}
+
+[sub_resource type="Animation" id="Animation_te2np"]
+resource_name = "coin move"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.5, 0), Vector3(0, 0.5, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MeshInstance3D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.5, 0), Vector3(0, 0.5, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape3D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.05, -0.5, -0.082), Vector3(0.05, 0.5, -0.082)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m1j4n"]
+_data = {
+&"RESET": SubResource("Animation_o4fra"),
+&"coin move": SubResource("Animation_te2np")
+}
+
+[node name="coin" type="Area3D" unique_id=1148897498]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1.0800433, 0)
+script = ExtResource("1_d5gmh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1298347547]
+transform = Transform3D(1.0000004, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1.0000004, 0.05, -0.5, -0.082)
+shape = SubResource("BoxShape3D_0t63x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=555179372]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("TorusMesh_pdq0q")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=803093774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("SphereMesh_h4etq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=234065502]
+libraries/ = SubResource("AnimationLibrary_m1j4n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dxgsyf23uf8jx"]
+
+[ext_resource type="Script" uid="uid://s2gqesqfv74l" path="res://main_minue.gd" id="1_kd1tc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ojt28"]
+size = Vector3(5, 5, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kd1tc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_o3ysp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ojt28"]
+radius = 110.0
+height = 481.41
+
+[node name="Node2D" type="Node2D" unique_id=581302497]
+script = ExtResource("1_kd1tc")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="." unique_id=1400896595]
+position = Vector2(645.75, 368)
+scale = Vector2(266.09998, 150.40001)
+mesh = SubResource("BoxMesh_ojt28")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=339584755]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(915, 593)
+scale = Vector2(490.5556, 228)
+mesh = SubResource("SphereMesh_kd1tc")
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="." unique_id=543466599]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(329.5, 587)
+scale = Vector2(499.56583, 232.00002)
+mesh = SubResource("SphereMesh_o3ysp")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="." unique_id=350857700]
+position = Vector2(920, 591)
+rotation = 4.712389
+shape = SubResource("CapsuleShape2D_ojt28")
+action = "press"
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="." unique_id=1579144195]
+position = Vector2(329, 581)
+rotation = 4.712389
+shape = SubResource("CapsuleShape2D_ojt28")
+action = "htp"
+
+[node name="Label" type="Label" parent="." unique_id=127205609]
+texture_filter = 1
+offset_left = 773.0
+offset_top = 473.0
+offset_right = 1072.0
+offset_bottom = 679.0
+theme_override_font_sizes/font_size = 100
+text = "play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1260191104]
+texture_filter = 1
+offset_left = 189.0
+offset_top = 462.0
+offset_right = 494.0
+offset_bottom = 697.0
+theme_override_font_sizes/font_size = 85
+text = "how to 
+play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1755125921]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+offset_left = 271.0
+offset_top = 49.0
+offset_right = 998.0
+offset_bottom = 186.0
+theme_override_font_sizes/font_size = 100
+text = "Crazy UpDriving"
+horizontal_alignment = 1
+vertical_alignment = 1
